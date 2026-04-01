@@ -1,0 +1,43 @@
+# Conversation history & session data
+history.jsonl
+sessions/
+debug/
+file-history/
+shell-snapshots/
+paste-cache/
+backups/
+session-env/
+
+# Auth & account-specific
+settings.json
+settings.local.json
+mcp-needs-auth-cache.json
+policy-limits.json
+
+# Telemetry & usage
+stats-cache.json
+statsig/
+telemetry/
+usage-data/
+
+# Cache & temp
+cache/
+todos/
+plans/
+tasks/
+ide/
+plugins/
+*.lock
+*.lock.lock
+.update.lock
+
+# Project-specific memory (may contain internal infra details)
+projects/
+
+# gstack (installed separately via garrytan/gstack)
+skills/gstack
+skills/gstack-*
+
+# Symlinks to private repos
+commands
+rules
