@@ -79,36 +79,46 @@ The tier overrides any other rule in this file. If the tier says "no tests," don
 - **DataDog** — Logs, metrics, traces, monitors. Production observability.
 - **chrome-dev-tools-mcp** — Ad-hoc browser debugging: DOM, network, console. Use Playwright instead for repeatable E2E tests.
 
-## gstack
-
-Use the `/browse` skill from gstack for **all web browsing**. Never use `mcp__chrome-devtools__*` tools directly.
-
-Available gstack skills:
-- `/plan-ceo-review` — CEO-perspective plan review
-- `/plan-eng-review` — Engineering plan review
-- `/plan-design-review` — Design plan review
-- `/design-consultation` — Design consultation
-- `/review` — Code review
-- `/ship` — Ship workflow
-- `/browse` — Web browsing (use this instead of chrome-devtools MCP)
-- `/qa` — QA testing
-- `/qa-only` — QA testing only
-- `/qa-design-review` — QA with design review
-- `/setup-browser-cookies` — Browser cookie setup
-- `/retro` — Retrospective
-- `/document-release` — Document a release
-
 ## CLIs
 
 - **Playwright** — Writing and running E2E tests, repeatable UI verification
 - **gcloud** — GCP infrastructure access, ad-hoc queries
 - **kubectl** — Kubernetes cluster inspection, **read-only only** (see safety rules)
-- **git** — All version control (see `rules/git-conventions.md`)
+- **git** — All version control
+- **mise** — Per-project runtime manager (Node, Python, Java, etc.). Prefer over `nvm`/`pyenv`/`asdf`. Honors `.tool-versions` / `mise.toml`.
+- **jenv** — Java version manager. LILT backend pins Java 17 (corretto). Use `jenv local 17`, not raw `JAVA_HOME` exports.
+- **uv** — Python package and venv manager. Prefer over `pip`/`venv`/`poetry`. `uv venv`, `uv pip install`, `uv run`.
+- **lnav** — Log viewer. Use `-c` to preload filters/SQL (`:filter-in <regex>`, `:set-min-log-level error`), `-e` to wrap a shell command's output, `-t` for stdin. Prefer over `tail -f | grep` when iterating on filters.
+- **ripgrep (`rg`) / fd** — Prefer over `grep`/`find` for code search.
+- **yq** — YAML processor (analog of `jq`). Useful for k8s/Argo manifests.
+
+## Environment
+
+This Mac is managed by **nix-darwin** + **home-manager** with declarative Homebrew. Config lives in `~/.config/nix-darwin/`:
+
+- CLI tools → `home.nix` (`home.packages`)
+- Brews / casks / system settings → `configuration.nix`
+- Dotfiles → `dotfiles/` (symlinked into `$HOME` via `mkOutOfStoreSymlink` — editing source or symlink both work)
+
+When asked to install a tool, add it to the right `.nix` file rather than running `brew install` ad-hoc — the brew list is declarative. After any `.nix` change, the system needs:
+
+```sh
+darwin-rebuild switch --flake ~/.config/nix-darwin#default
+```
+
+It requires sudo for system activation — ask me to run it, never invoke `sudo` yourself.
+
+LILT repos live under `~/dev/lilt/`, not `~/lilt/`.
+
+## Documentation Output
+
+- Audit/cleanup results: save as markdown in `./docs/` (or repo equivalent) and open in nvim when done
+- Multi-step config or migration work: track as a checkbox list in `CLEANUP.md` at the repo root
 
 ## Obsidian Knowledge Memory
 
 Claude has a two-layer memory system:
-1. **Operational memory** (`~/.claude/memory/`) — session-critical prefs, feedback, project context. Auto-loaded.
+1. **Operational memory** — managed by the harness, auto-loaded each session (prefs, feedback, project context).
 2. **Knowledge memory** (Obsidian via CLI) — daily journals, evergreen technical notes. Use the `obsidian` CLI for all vault operations. See `~/.claude/skills/journal/obsidian-cli.md` for the full command reference. Filter stderr with `2>&1 | grep -v FATAL`.
 
 ### When to Read Obsidian

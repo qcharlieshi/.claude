@@ -13,6 +13,9 @@ settings.json
 settings.local.json
 mcp-needs-auth-cache.json
 policy-limits.json
+.credentials.json
+.mcp.json
+*.bak
 
 # Telemetry & usage
 stats-cache.json
