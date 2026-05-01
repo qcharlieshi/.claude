@@ -119,7 +119,24 @@ LILT repos live under `~/dev/lilt/`, not `~/lilt/`.
 
 Claude has a two-layer memory system:
 1. **Operational memory** — managed by the harness, auto-loaded each session (prefs, feedback, project context).
-2. **Knowledge memory** (Obsidian via CLI) — daily journals, evergreen technical notes. Use the `obsidian` CLI for all vault operations. See `~/.claude/skills/journal/obsidian-cli.md` for the full command reference. Filter stderr with `2>&1 | grep -v FATAL`.
+2. **Knowledge memory** (Obsidian) — daily journals, evergreen technical notes.
+
+### Vault Path
+
+`/Users/qcharlieshi/Library/Mobile Documents/iCloud~md~obsidian/Documents/Default/`
+
+### How to Read/Write the Vault
+
+The vault is plain markdown on local iCloud. Edit files directly with `Read`, `Edit`, `Write`, and `rg` — no MCP, no CLI wrapper needed. iCloud handles sync to other devices.
+
+- Read a daily note: `Read <vault>/Journal/YYYY-MM-DD.md`
+- Append under a heading: `Read` the file, then `Edit` to insert before the next heading
+- Search the vault: `rg -i "term" "<vault>"` (scope with `<vault>/Journal/` or `<vault>/Knowledge/`)
+- Resolve today's date with Bash: `date +%F`
+
+Use the `obsidian` CLI **only** when you need Obsidian's templating engine — e.g., creating today's daily note from a Templater template that scaffolds frontmatter and sections. For everything else, direct file ops. See `~/.claude/skills/journal/obsidian-cli.md` for the CLI fallback reference.
+
+If you spot an iCloud conflict file (`* (conflicted copy).md`), surface it before continuing — don't silently merge.
 
 ### When to Read Obsidian
 - Starting work on a topic likely to have evergreen notes (e.g., ADK, vLLM, eval frameworks)

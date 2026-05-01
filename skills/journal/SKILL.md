@@ -7,6 +7,8 @@ description: |
 allowed-tools:
   - Bash
   - Read
+  - Edit
+  - Write
   - Grep
   - Glob
   - Agent
@@ -18,13 +20,13 @@ allowed-tools:
 
 This skill is split into focused modules. Load only what you need via `Read`:
 
-| File | Load when |
-|---|---|
-| `obsidian-cli.md` | First Obsidian operation in this session (read once, reuse) |
-| `daily-sources.md` | DAILY mode — cross-source aggregation (7 data sources) |
-| `templates.md` | Creating a new journal entry, evergreen note, or procedure |
-| `procedures.md` | Learnings warrant a procedure check (after writing to ## Learnings) |
-| `tagging.md` | Writing frontmatter tags for any file |
+| File               | Load when                                                           |
+| ------------------ | ------------------------------------------------------------------- |
+| `obsidian-cli.md`  | First Obsidian operation in this session (read once, reuse)         |
+| `daily-sources.md` | DAILY mode — cross-source aggregation (7 data sources)              |
+| `templates.md`     | Creating a new journal entry, evergreen note, or procedure          |
+| `procedures.md`    | Learnings warrant a procedure check (after writing to ## Learnings) |
+| `tagging.md`       | Writing frontmatter tags for any file                               |
 
 All files live in `~/.claude/skills/journal/`.
 
@@ -79,45 +81,47 @@ digraph mode {
 
 Write a note to any location in Obsidian. Skips the daily journal flow entirely.
 
-5. Determine the target location:
+1. Determine the target location:
    - **Explicit path**: `/journal note Knowledge/Engineering/vllm.md batch scheduling uses...` → append to that file
    - **Folder hint**: `/journal note to inbox: interesting pattern in...` → `Inbox/{auto-title}.md`
    - **No path**: `/journal note X` → defaults to `Inbox/{auto-title}.md`
-6. Determine the operation:
+2. Determine the operation:
    - If target file exists → read it, append to the most relevant section (or bottom if no sections)
    - If target file doesn't exist → read `templates.md`, create with appropriate template (evergreen for `Knowledge/`, plain for `Inbox/`)
-7. LLM-enhance the content:
+3. LLM-enhance the content:
    - Quick thoughts stay quick — don't over-expand a one-liner
    - Longer notes get structured with headers if the content warrants it
    - Add `[[wikilinks]]` to related notes if they exist
    - Read `tagging.md`, auto-tag frontmatter with structured + freeform tags
 
 Examples:
+
 - `/journal note vllm has a new continuous batching mode` → creates `Inbox/vllm-continuous-batching.md`
 - `/journal note Knowledge/Engineering/adk.md the callback system supports...` → appends to existing note
 - `/journal note to inbox: look into whether istio supports grpc reflection` → `Inbox/istio-grpc-reflection.md`
 
 ## TODO Mode
 
-5. LLM-enhance the user's prompt into a clear, actionable todo item:
+1. LLM-enhance the user's prompt into a clear, actionable todo item:
    - Keep the user's intent but sharpen the language
    - Add project/repo context if inferrable from conversation or CWD
    - Use checkbox format: `- [ ] **project**: description`
-6. Append to the `## Todos` section of today's journal entry
+2. Append to the `## Todos` section of today's journal entry
 
 Examples:
+
 - `/journal do finish the JWT auth PR` → `- [ ] **front**: Finish and land JWT Bearer auth PR for access-control-service (#19250)`
 - `/journal todo write eval tests for create agent` → `- [ ] **lilt-mcp**: Write E2E evaluation tests for create_agent content lifecycle pipeline`
 
 ## MESSAGE Mode
 
-5. Classify the message as Achievement, Learning, or In Progress
-6. Append to the appropriate section
-7. If the message implies a completed todo, check `## Todos` and mark it done (`- [x]`) if a matching item exists
+1. Classify the message as Achievement, Learning, or In Progress
+2. Append to the appropriate section
+3. If the message implies a completed todo, check `## Todos` and mark it done (`- [x]`) if a matching item exists
 
 ## SESSION Mode
 
-5. Synthesize from the current conversation context:
+1. Synthesize from the current conversation context:
    - What was accomplished? → Achievements
    - What was learned? → Learnings
    - What's still in flight? → In Progress
@@ -130,11 +134,11 @@ Read `~/.claude/skills/journal/daily-sources.md` for full cross-source aggregati
 
 ## Evergreen Notes (All Modes)
 
-9. Check if any learnings warrant an evergreen note:
+1. Check if any learnings warrant an evergreen note:
    - `obsidian search query="topic" path=Knowledge` for existing related notes
    - If a related note exists, append the learning
    - If no related note exists and the learning is standalone-worthy, read `templates.md` and create a seed note
-10. Add `[[wikilinks]]` between the journal entry and any referenced evergreen notes
+2. Add `[[wikilinks]]` between the journal entry and any referenced evergreen notes
 
 ## Procedures (All Modes)
 

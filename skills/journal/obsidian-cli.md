@@ -1,6 +1,10 @@
-# Obsidian CLI Reference
+# Obsidian CLI Reference (Fallback Only)
 
-All vault operations use the `obsidian` CLI (requires Obsidian to be running). Filter stderr noise with `2>&1 | grep -v FATAL`.
+> **Default: edit vault files directly** with `Read`, `Edit`, `Write`, and `rg` at `/Users/qcharlieshi/Library/Mobile Documents/iCloud~md~obsidian/Documents/Default/`. iCloud syncs the writes to other devices.
+>
+> Reach for this CLI **only** when you need Obsidian's templating engine — e.g., creating a fresh daily note that should pick up Templater frontmatter and section scaffolding, or property reads that respect Obsidian's parser. For all other ops (read, append, search, list, frontmatter writes you can express as plain YAML), direct file operations are simpler and faster.
+
+Requires Obsidian to be running. Filter stderr noise with `2>&1 | grep -v FATAL`.
 
 ## Core Commands
 
